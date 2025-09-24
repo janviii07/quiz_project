@@ -1,0 +1,9 @@
+{% extends "quizio/base.html" %}
+
+{% block content %}
+<div class="card shadow-sm p-4 text-center">
+  <h2>{{ topic.name }} Quiz</h2>
+  <p class="lead">Your score: <strong>{{ result.score }}</strong> / {{ result.total }}</p>
+  <a href="{% url 'home' %}" class="btn btn-primary">Return to Home</a>
+</div>
+{% endblock %}

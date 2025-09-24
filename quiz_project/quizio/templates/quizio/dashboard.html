@@ -1,0 +1,60 @@
+{% extends "quizio/base.html" %}
+{% block content %}
+
+<div class="container" style="max-width: 900px; margin: auto; padding: 20px;">
+  <h2 style="text-align:center; margin-bottom: 30px;">📊 Your Dashboard</h2>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+
+    <!-- Total Quizzes -->
+    <div style="background: white; border-radius: 12px; padding: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center;">
+      <h3>Total Quizzes</h3>
+      <p style="font-size: 24px; font-weight: bold; color: #007bff;">{{ total_quizzes }}</p>
+    </div>
+
+    <!-- Your Score -->
+    <div style="background: white; border-radius: 12px; padding: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center;">
+      <h3>Your Score</h3>
+      <p style="font-size: 24px; font-weight: bold; color: #28a745;">{{ total_score }}</p>
+    </div>
+
+    <!-- Leaderboard -->
+    <div style="background: white; border-radius: 12px; padding: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+      <h3>Leaderboard 🏆</h3>
+      <ol style="padding-left: 20px; margin-top: 15px;">
+        {% for player in leaderboard %}
+          <li><strong>{{ player.user__username }}</strong> — {{ player.total }}</li>
+        {% empty %}
+          <li>No players yet.</li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+
+  <!-- Recent Results -->
+  <div style="margin-top: 40px; background: white; border-radius: 12px; padding: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+    <h3>📝 Your Recent Results</h3>
+    <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+      <thead>
+        <tr style="background: #f8f9fa;">
+          <th style="padding: 10px; text-align: left;">Topic</th>
+          <th style="padding: 10px; text-align: center;">Score</th>
+          <th style="padding: 10px; text-align: center;">Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for result in results %}
+          <tr>
+            <td style="padding: 10px;">{{ result.topic.name }}</td>
+            <td style="padding: 10px; text-align: center;">{{ result.score }}/{{ result.total }}</td>
+            <td style="padding: 10px; text-align: center;">{{ result.date_taken|date:"M d, Y H:i" }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="3" style="text-align:center; padding: 15px;">No results yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}
